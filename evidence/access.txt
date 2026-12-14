@@ -1,0 +1,11 @@
+velo_reader SELECT count(*) FROM velo.tickets => 66
+velo_reader UPDATE velo.jobs SET agent_id=3 WHERE job_id=66 => 42501
+velo_operator UPDATE velo.jobs SET agent_id=3 WHERE job_id=66 => OK
+velo_operator DELETE FROM velo.jobs WHERE job_id=66 => 42501
+velo_operator UPDATE velo.bikes SET model=DEFAULT => 42501
+postgres UPDATE velo.jobs SET state='bad' WHERE job_id=66 => 23514
+postgres UPDATE velo.jobs SET agent_id=999 WHERE job_id=66 => 23503
+postgres UPDATE velo.jobs SET bike_id=1 WHERE job_id=66 => 23505
+postgres UPDATE velo.jobs SET state='closed' WHERE job_id=66 => 23514
+postgres UPDATE velo.lines SET qty=11 WHERE job_id=1 => 23514
+postgres SELECT count(*),sum(total) FROM velo.tickets => 66|106100.00

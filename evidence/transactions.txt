@@ -1,0 +1,7 @@
+67|held|2
+67|closed|2026-12-13
+before|closed
+inside|progress
+after|closed|2026-12-13
+67
+0|0

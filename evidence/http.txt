@@ -1,0 +1,7 @@
+catalog ['bike', 'agent', 'service']
+before 66
+created 67
+advance progress Диагностика × 1 400.0
+add progress Диагностика × 1, Замена камеры × 1 750.0
+advance closed Диагностика × 1, Замена камеры × 1 750.0
+after 67

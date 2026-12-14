@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Велокруг · Веломастерская</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav><a class="brand" href="index.html"><i>◉◉</i> Велокруг</a><a href="index.html">Заказы</a><a href="practice.html">SQL-практикум</a><a href="design/erd.pdf">Схема БД ↗</a></nav></header>
+<main>
+<section class="hero"><div><small>МАСТЕРСКАЯ 01　 /　 СУРГУТ</small><h1>Ремонт велосипедов</h1>
+<p id="state" role="status">Загружаем PostgreSQL…</p></div>
+<svg viewBox="0 0 300 150" aria-hidden="true" fill="none" stroke="#262042" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="96" r="46"/><circle cx="229" cy="96" r="46"/><path d="M60 96L112 42H193L130 96H60M130 96L104 21M90 21H120M229 96L183 12H210" stroke="#6244d6"/><path d="M130 96l9 15h13M247 20h38M259 36h26"/></svg></section>
+<div class="desk"><section class="panel"><h2>Приём в ремонт</h2><form id="intake">
+
+<label>Велосипед и владелец<select name="bike" required></select></label>
+<p id="owner"></p><div class="pair"><label>Мастер<select name="agent" required></select></label><label>Срок<input type="date" name="due"></label></div>
+<div class="pair gear"><label>Услуга<select name="service" required></select></label><label>Кол-во<input type="number" min="1" max="10" name="qty" value="1" required></label></div>
+<div class="line">К оплате <strong id="sum">—</strong></div><button disabled>Оформить заказ</button></form></section>
+<section><div class="line"><h2>Журнал ремонта</h2><input id="find" type="search" placeholder="Номер, модель, клиент" aria-label="Поиск"></div>
+<nav id="filters"></nav><div id="rows"></div><button hidden id="more">Показать ещё</button></section></div></main>
+<script type="module" src="screen.js"></script></body></html>

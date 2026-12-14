@@ -1,0 +1,23 @@
+Incremental Sort  (cost=12.18..12.23 rows=2 width=30) (actual time=0.042..0.042 rows=6 loops=1)
+  Sort Key: opened, job_id
+  Presorted Key: opened
+  Full-sort Groups: 1  Sort Method: quicksort  Average Memory: 25kB  Peak Memory: 25kB
+  Buffers: shared hit=12
+  ->  Index Scan using by_opened on jobs  (cost=0.29..12.17 rows=1 width=30) (actual time=0.015..0.016 rows=6 loops=1)
+        Index Cond: ((opened >= '2026-11-01'::date) AND (opened < '2026-12-01'::date))
+        Filter: (state = ANY ('{held,progress}'::text[]))
+        Rows Removed by Filter: 60
+        Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=205 read=4
+Planning Time: 4.852 ms
+Execution Time: 0.061 ms
+Limit  (cost=0.29..16.88 rows=10 width=30) (actual time=0.041..0.056 rows=10 loops=1)
+  Buffers: shared hit=4 read=2
+  ->  Index Scan using bike_history on jobs  (cost=0.29..909.64 rows=548 width=30) (actual time=0.040..0.055 rows=10 loops=1)
+        Index Cond: (bike_id = 3)
+        Buffers: shared hit=4 read=2
+Planning:
+  Buffers: shared hit=9
+Planning Time: 0.095 ms
+Execution Time: 0.065 ms

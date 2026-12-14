@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: velokrug
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: ["postgres", "-c", "listen_addresses="]
+    volumes:
+      - data:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+      - ./sql:/project/sql:ro
+      - ./checks:/project/checks:ro
+      - ./init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          psql -U postgres -d velokrug -Atc "SELECT 1 FROM pg_roles WHERE rolname='velo_operator'" | grep -q 1
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  web:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      BIND: 0.0.0.0
+      PGDATABASE: velokrug
+      PGHOST: /var/run/postgresql
+      PGUSER: velo_operator
+    volumes: [socket:/var/run/postgresql]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  data:
+  socket:

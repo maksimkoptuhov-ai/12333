@@ -1,0 +1,8 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Велокруг · Веломастерская</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav><a class="brand" href="index.html"><i>◉◉</i> Велокруг</a><a href="index.html">Заказы</a><a href="practice.html">SQL-практикум</a><a href="design/erd.pdf">Схема БД ↗</a></nav></header><main class="lab"><h1>SQL-практикум</h1><p>PostgreSQL · отдельная копия с 30 000 архивных заказов</p><nav id="tables"></nav>
+<div class="panel"><div class="panelhead"><h2>Редактор SQL</h2><label class="sr" for="presets">Выбор запроса</label><select id="presets" disabled><option>Последние заказы</option></select></div>
+<label class="sr" for="editor">Текст SQL-запроса</label><textarea id="editor" spellcheck="false" disabled></textarea>
+<div class="controls"><button id="run" disabled><span aria-hidden="true">▶</span> Выполнить запрос</button><span id="hint">Ctrl + Enter</span></div></div>
+<section class="results" aria-labelledby="outtitle"><div class="resulthead"><h2 id="outtitle">Результат</h2><span id="count" aria-live="polite"></span></div><div class="viewport" id="grid" tabindex="0"><p class="loading" role="status">Открываем учебную базу…</p></div><div id="pager" hidden><button id="prev">Назад</button><span id="page"></span><button id="next">Далее</button></div></section>
+<p class="sessionnote">Изменения SQL действуют до перезагрузки страницы.</p></main>
+<script type="module" src="./app.js"></script></body></html>

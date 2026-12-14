@@ -1,0 +1,19 @@
+OK free 49
+OK jobs 66
+OK new job 67
+OK duplicate refused
+OK charge 800
+OK closed undefined
+OK free again 49
+OK two units 700
+OK cancelled 700
+Q01 6
+Q02 11
+Q03 30068
+Q04 40
+Q05 30068
+Q06 5
+Q07 9068
+Q08 6
+Q09 5
+Q10 1

@@ -1,0 +1,1 @@
+CREATE DATABASE velokrug ENCODING 'UTF8' TEMPLATE template0;

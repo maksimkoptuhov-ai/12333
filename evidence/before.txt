@@ -1,0 +1,29 @@
+Sort  (cost=29.32..29.32 rows=1 width=30) (actual time=0.061..0.062 rows=6 loops=1)
+  Sort Key: opened, job_id
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=8
+  ->  Bitmap Heap Scan on jobs  (cost=8.16..29.31 rows=1 width=30) (actual time=0.022..0.023 rows=6 loops=1)
+        Recheck Cond: (state = ANY ('{held,progress}'::text[]))
+        Filter: ((opened >= '2026-11-01'::date) AND (opened < '2026-12-01'::date))
+        Heap Blocks: exact=1
+        Buffers: shared hit=2
+        ->  Bitmap Index Scan on one_active  (cost=0.00..8.16 rows=6 width=0) (actual time=0.005..0.005 rows=7 loops=1)
+              Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=168
+Planning Time: 2.288 ms
+Execution Time: 0.089 ms
+Limit  (cost=609.67..609.69 rows=10 width=30) (actual time=2.687..2.688 rows=10 loops=1)
+  Buffers: shared hit=222
+  ->  Sort  (cost=609.67..611.04 rows=548 width=30) (actual time=2.683..2.684 rows=10 loops=1)
+        Sort Key: opened DESC, job_id DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=222
+        ->  Seq Scan on jobs  (cost=0.00..597.83 rows=548 width=30) (actual time=0.011..2.574 rows=549 loops=1)
+              Filter: (bike_id = 3)
+              Rows Removed by Filter: 29517
+              Buffers: shared hit=222
+Planning:
+  Buffers: shared hit=9
+Planning Time: 0.060 ms
+Execution Time: 2.705 ms
